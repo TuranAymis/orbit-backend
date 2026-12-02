@@ -1,3 +1,22 @@
+## Canlı Proje Özeti
+
+**Durum (1 Aralık 2026):** Testte; yayında değil. Backend veritabanısız 45 test geçti, 63 atlandı; gerçek Postgres testleri (78) ve production veritabanı bu denetimde koşulmadı. GitHub Projects (Otonom Yazılım Merkezi #2, ORBIT ailesi): Sırada 6 · Karar Bekliyor 4 · Fikir 4 · Aktif 0.
+
+**Son Tamamlananlar:**
+- Gamification ve rozet sistemi: backend hesaplama, profil görünümü ve testler (27 Kasım). Rozet migration'ı (`b5c6d7e8f901`) henüz hiçbir veritabanına uygulanmadı.
+- Gerçek Web Push altyapısı: `pywebpush` + VAPID (12 Kasım); gerçek cihazda doğrulanmadı.
+
+**Senden Beklenenler:**
+- `#14` Gerçek cihazda web push ve VAPID testi (önce test ortamı).
+- `#11` Loglama ve hata takibi (Sentry mi, bağımlılıksız log mu).
+- `#12` Ürün analitiği olaylarını tanımla.
+- `#13` Mobil push akışını mock ile kur.
+- Production PostgreSQL, backend hosting (Render / Fly.io / Railway) ve domain kararları (`#6`–`#10`).
+
+Ayrıntılı iş analizi, ürün kararları ve tarihsel belgeler: [`docs/PRODUCT_ANALYSIS.md`](docs/PRODUCT_ANALYSIS.md). Eylül 2026 dosya eki bu arşive gömülmedi (bkz. dosyadaki not).
+
+---
+
 # Orbit Backend Starter
 
 ![CI](https://github.com/TuranAymis/orbit-backend/actions/workflows/ci.yml/badge.svg)
