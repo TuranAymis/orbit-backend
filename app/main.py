@@ -20,6 +20,7 @@ from app.api.routes.settings import router as settings_router
 from app.api.routes.users import router as users_router
 from app.core.config import settings, validate_production_settings
 from app.core.exceptions import AppException
+from app.core.operational_log import OperationalLogMiddleware, configure_operational_logging
 
 
 class SecurityHeadersMiddleware:
@@ -47,6 +48,7 @@ class SecurityHeadersMiddleware:
 
 
 validate_production_settings(settings)
+configure_operational_logging()
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -63,6 +65,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.add_middleware(SecurityHeadersMiddleware, production=settings.ENVIRONMENT == "production")
+app.add_middleware(OperationalLogMiddleware)
 
 
 @app.exception_handler(AppException)
