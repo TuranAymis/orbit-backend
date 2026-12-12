@@ -1,17 +1,18 @@
 ## Canlı Proje Özeti
 
-**Durum (1 Aralık 2026):** Testte; yayında değil. Backend veritabanısız 45 test geçti, 63 atlandı; gerçek Postgres testleri (78) ve production veritabanı bu denetimde koşulmadı. GitHub Projects (Otonom Yazılım Merkezi #2, ORBIT ailesi): Sırada 6 · Karar Bekliyor 4 · Fikir 4 · Aktif 0.
+**Durum (12 Aralık 2026):** Testte; yayında değil. CI her PR'da Postgres 16 ile tüm pytest paketini çalıştırıyor. Production veritabanı, backend hosting ve domain kurulmadı; rozet migration'ı (`b5c6d7e8f901`) henüz hiçbir veritabanına uygulanmadı. GitHub'da 13 açık issue var.
 
 **Son Tamamlananlar:**
-- Gamification ve rozet sistemi: backend hesaplama, profil görünümü ve testler (27 Kasım). Rozet migration'ı (`b5c6d7e8f901`) henüz hiçbir veritabanına uygulanmadı.
-- Gerçek Web Push altyapısı: `pywebpush` + VAPID (12 Kasım); gerçek cihazda doğrulanmadı.
+- Bağımlılıksız yapılandırılmış operasyon logu (PR #17, `[ORBIT] [06]`, 2 Aralık); frontend hata takibi ve dış alarm kanalı bu PR'ın dışında kaldı.
+- Notion iş analizi repoya taşındı, canlı özet eklendi (PR #16, 2 Aralık).
+- Rozet sistemi ve gerçek Web Push teslimi (`pywebpush` + VAPID, 16 Ekim); gerçek cihazda doğrulanmadı.
+- PostgreSQL tabanlı API entegrasyon testleri CI'da (9 Ekim).
 
 **Senden Beklenenler:**
-- `#14` Gerçek cihazda web push ve VAPID testi (önce test ortamı).
-- `#11` Loglama ve hata takibi (Sentry mi, bağımlılıksız log mu).
-- `#12` Ürün analitiği olaylarını tanımla.
-- `#13` Mobil push akışını mock ile kur.
-- Production PostgreSQL, backend hosting (Render / Fly.io / Railway) ve domain kararları (`#6`–`#10`).
+- `#14` `[ORBIT] [15]` Gerçek cihazda web push ve VAPID testi (önce test ortamı).
+- `#12` `[ORBIT] [07]` Ürün analitiği olaylarını tanımla.
+- Production PostgreSQL, backend hosting (Render / Fly.io / Railway) ve domain kararları (`#6`–`#9`); rozet migration'ının production'a uygulanması (`#7`).
+- `#4` `[ORBIT] [09]` Premium ödeme sınırı (ürün/fiyat kararı).
 
 Ayrıntılı iş analizi, ürün kararları ve tarihsel belgeler: [`docs/PRODUCT_ANALYSIS.md`](docs/PRODUCT_ANALYSIS.md). Eylül 2026 dosya eki bu arşive gömülmedi (bkz. dosyadaki not).
 
