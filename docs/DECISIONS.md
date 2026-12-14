@@ -12,5 +12,6 @@ Yalnız repoda yazılı ya da kodda/git geçmişinde görünen kararlar. Yeni te
 | 16.10.2026 | Web Push için `pywebpush` + VAPID; anahtar yoksa push loglanır | Gerçek teslim; anahtarsız geliştirme | – | commit `823b535`, `.env.example`, `docs/push-notifications.md` |
 | 02.12.2026 | Operasyon logu bağımlılıksız JSON; yalnız beyaz listedeki alanlar | Dış servis/hesap gerektirmeden gözlemlenebilirlik, kişisel veri yazmamak | Sentry (dış hesap) | PR #17, `app/core/operational_log.py`, `docs/observability.md` |
 | – | Production'da güvenli varsayılanlar zorunlu (JWT anahtarı, DEBUG kapalı, açık CORS listesi) | Yanlış yapılandırmayla açılmayı engellemek | – | `docs/security-checklist.md` |
+| 14.12.2026 | Geliştirme ve testler lokal Postgres'le: `docker compose up -d db` (postgres:16-alpine), testler ayrı `orbit_test` veritabanında. Production DB ve backend barındırma seçimi canlıya alırken Turan'la kararlaştırılır | Turan'ın tüm projeler için genel kuralı (14.12.2026): her proje lokalde çalışır, canlıda ne kullanılacağına canlıya alırken karar verilir | Geliştirmede bulut Postgres (Neon/Supabase) | `docs/LOCAL_DEV.md`, otonom-merkez `claude/ortak-kurallar.md`, PR #19 |
 
 TODO (Turan): "–" tarihli kararların tarihi repoda yazılı değil. Backend hosting seçimi (Render / Fly.io / Railway) karar bekliyor.
