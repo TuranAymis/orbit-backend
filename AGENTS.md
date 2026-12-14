@@ -13,10 +13,12 @@ Yerel sosyal topluluk ve etkinlik platformu Orbit'in FastAPI arka ucu: kimlik do
 ## Komutlar
 - Kurulum: `python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt -r requirements-dev.txt`
 - Ortam: `cp .env.example .env` (gerçek değerler asla commit edilmez)
+- Lokal Postgres: `docker compose up -d` (postgres:16-alpine, `orbit_db` + `orbit_test`), durdur `docker compose down`, sıfırla `docker compose down -v`; ayrıntı `docs/LOCAL_DEV.md`
 - Migration: `alembic upgrade head`; model değişikliğinde `alembic revision --autogenerate -m "..."`
 - Seed: `python -m app.seed`
 - Çalıştır: `uvicorn app.main:app --reload` (Swagger `/docs`, sağlık `/health`)
 - Test: `python -m pytest`. API entegrasyon testleri için ayrı bir Postgres ve `ORBIT_TEST_DATABASE_URL` gerekir (yoksa atlanır):
+  Lokal compose ile: `ORBIT_TEST_DATABASE_URL=postgresql+psycopg://orbit:orbit@localhost:5432/orbit_test python -m pytest`; ya da ayrı container:
   `docker run -d --name orbit-test-pg -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=pw -e POSTGRES_DB=orbit_test -p 55433:5432 postgres:16`
   `ORBIT_TEST_DATABASE_URL=postgresql+psycopg://postgres:pw@localhost:55433/orbit_test python -m pytest`
 - VAPID anahtarı üretme: `python scripts/generate_vapid_keys.py`
