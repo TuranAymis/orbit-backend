@@ -11,6 +11,7 @@ from app.api.routes.chat_ws import router as chat_ws_router
 from app.api.routes.discover import router as discover_router
 from app.api.routes.events import router as events_router
 from app.api.routes.groups import router as groups_router
+from app.api.routes.group_gallery import router as group_gallery_router
 from app.api.routes.membership import router as membership_router
 from app.api.routes.memberships import router as memberships_router
 from app.api.routes.notifications import router as notifications_router
@@ -90,6 +91,7 @@ app.include_router(settings_router)
 app.include_router(users_router)
 app.include_router(discover_router)
 app.include_router(groups_router)
+app.include_router(group_gallery_router)
 app.include_router(memberships_router)
 app.include_router(events_router)
 app.include_router(chats_router)

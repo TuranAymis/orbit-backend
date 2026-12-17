@@ -6,6 +6,7 @@ from app.models.event import Event
 from app.models.event_moderator import EventModerator
 from app.models.event_participant import EventParticipant
 from app.models.group import Group
+from app.models.group_gallery_image import GroupGalleryImage
 from app.models.group_moderator import GroupModerator
 from app.models.membership import Membership
 from app.models.notification import Notification
@@ -19,6 +20,7 @@ __all__ = [
     "UserBadge",
     "UserSettings",
     "Group",
+    "GroupGalleryImage",
     "Membership",
     "Notification",
     "Payment",

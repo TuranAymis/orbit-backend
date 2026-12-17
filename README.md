@@ -1,8 +1,9 @@
 ## Canlı Proje Özeti
 
-**Durum (12 Aralık 2026):** Testte; yayında değil. CI her PR'da Postgres 16 ile tüm pytest paketini çalıştırıyor. Production veritabanı, backend hosting ve domain kurulmadı; rozet migration'ı (`b5c6d7e8f901`) henüz hiçbir veritabanına uygulanmadı. GitHub'da 13 açık issue var.
+**Durum (17 Aralık 2026):** Testte; yayında değil. CI her PR'da Postgres 16 ile tüm pytest paketini çalıştırıyor. Production veritabanı, backend hosting ve domain kurulmadı; rozet (`b5c6d7e8f901`) ve grup galerisi (`c6d7e8f901ab`) migration'ları production'a uygulanmadı. GitHub'da 13 açık issue var.
 
 **Son Tamamlananlar:**
+- Grup galerisi: yükleme, listeleme, silme, yetki ve dosya kontrolleri (`[ORBIT] [03]`, 17 Aralık); ayrıntı `docs/group-gallery.md`.
 - Bağımlılıksız yapılandırılmış operasyon logu (PR #17, `[ORBIT] [06]`, 2 Aralık); frontend hata takibi ve dış alarm kanalı bu PR'ın dışında kaldı.
 - Notion iş analizi repoya taşındı, canlı özet eklendi (PR #16, 2 Aralık).
 - Rozet sistemi ve gerçek Web Push teslimi (`pywebpush` + VAPID, 16 Ekim); gerçek cihazda doğrulanmadı.
@@ -11,7 +12,7 @@
 **Senden Beklenenler:**
 - `#14` `[ORBIT] [15]` Gerçek cihazda web push ve VAPID testi (önce test ortamı).
 - `#12` `[ORBIT] [07]` Ürün analitiği olaylarını tanımla.
-- Production PostgreSQL, backend hosting (Render / Fly.io / Railway) ve domain kararları (`#6`–`#9`); rozet migration'ının production'a uygulanması (`#7`).
+- Production PostgreSQL, backend hosting (Render / Fly.io / Railway) ve domain kararları (`#6`–`#9`); rozet ve galeri migration'larının production'a uygulanması (`#7`); galeri dosyaları için kalıcı disk.
 - `#4` `[ORBIT] [09]` Premium ödeme sınırı (ürün/fiyat kararı).
 
 Ayrıntılı iş analizi, ürün kararları ve tarihsel belgeler: [`docs/PRODUCT_ANALYSIS.md`](docs/PRODUCT_ANALYSIS.md). Eylül 2026 dosya eki bu arşive gömülmedi (bkz. dosyadaki not).

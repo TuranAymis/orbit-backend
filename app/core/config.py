@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 from typing import Annotated, Any, Literal
 from urllib.parse import urlsplit
 
@@ -20,6 +21,8 @@ class Settings(BaseSettings):
     VAPID_SUBJECT: str | None = None
     DEBUG: bool = True
     DATABASE_URL: str = "postgresql+psycopg://postgres:123456@localhost:5432/orbit_db"
+    GALLERY_UPLOAD_DIR: Path = Path(__file__).resolve().parents[2] / "uploads" / "gallery"
+    GALLERY_MAX_IMAGES_PER_GROUP: int = Field(default=50, ge=1)
     JWT_SECRET_KEY: str = "change-this-in-production"
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
