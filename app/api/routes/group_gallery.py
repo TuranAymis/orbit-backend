@@ -132,8 +132,9 @@ def upload_image(
     if content_type is None:
         raise HTTPException(status_code=415, detail="Only JPEG, PNG and WebP images are supported.")
     # Lock the group row so simultaneous uploads cannot both pass the capacity check.
+    # key_share lets joins and other rows referencing the group proceed; group delete still waits.
     # This handler is sync on purpose: waiting for the lock must not block the event loop.
-    if db.scalar(select(Group.id).where(Group.id == group_id).with_for_update()) is None:
+    if db.scalar(select(Group.id).where(Group.id == group_id).with_for_update(key_share=True)) is None:
         raise ResourceNotFoundError("Group not found.")
     count = db.scalar(
         select(func.count()).select_from(GroupGalleryImage).where(GroupGalleryImage.group_id == group_id)

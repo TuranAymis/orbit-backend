@@ -6,6 +6,8 @@ from urllib.parse import urlsplit
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
+DEFAULT_GALLERY_UPLOAD_DIR = Path(__file__).resolve().parents[2] / "uploads" / "gallery"
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
@@ -21,7 +23,7 @@ class Settings(BaseSettings):
     VAPID_SUBJECT: str | None = None
     DEBUG: bool = True
     DATABASE_URL: str = "postgresql+psycopg://postgres:123456@localhost:5432/orbit_db"
-    GALLERY_UPLOAD_DIR: Path = Path(__file__).resolve().parents[2] / "uploads" / "gallery"
+    GALLERY_UPLOAD_DIR: Path = DEFAULT_GALLERY_UPLOAD_DIR
     GALLERY_MAX_IMAGES_PER_GROUP: int = Field(default=50, ge=1)
     JWT_SECRET_KEY: str = "change-this-in-production"
     JWT_ALGORITHM: str = "HS256"
@@ -52,6 +54,12 @@ class Settings(BaseSettings):
             "http://127.0.0.1:5173",
         ]
     )
+
+    @field_validator("GALLERY_UPLOAD_DIR", mode="before")
+    @classmethod
+    def default_gallery_upload_dir(cls, value: Any) -> Any:
+        # An empty value would otherwise become the working directory.
+        return DEFAULT_GALLERY_UPLOAD_DIR if value is None or value == "" else value
 
     @field_validator("BACKEND_CORS_ORIGINS", mode="before")
     @classmethod

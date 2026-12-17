@@ -1,6 +1,7 @@
 """Private gallery storage boundary. Keys are generated here, never supplied by clients."""
 
 import logging
+import re
 from pathlib import Path
 from uuid import uuid4
 
@@ -31,13 +32,8 @@ class LocalDiskStorage:
 
     @staticmethod
     def _check_key(key: str) -> str:
-        stem, dot, extension = key.partition(".")
-        if not dot or extension not in {"jpg", "png", "webp"} or len(stem) != 32:
+        if re.fullmatch(r"[0-9a-f]{32}\.(jpg|png|webp)", key) is None:
             raise ValueError("Invalid gallery storage key")
-        try:
-            int(stem, 16)
-        except ValueError as exc:
-            raise ValueError("Invalid gallery storage key") from exc
         return key
 
     def save(self, data: bytes, content_type: str) -> str:

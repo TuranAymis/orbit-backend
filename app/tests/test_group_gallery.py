@@ -5,7 +5,7 @@ from uuid import uuid4
 import pytest
 from sqlalchemy.exc import IntegrityError
 
-from app.core.config import settings
+from app.core.config import DEFAULT_GALLERY_UPLOAD_DIR, Settings, settings
 from app.crud import group as group_crud
 from app.crud import group_moderator as moderator_crud
 from app.crud import membership as membership_crud
@@ -13,6 +13,16 @@ from app.services.storage import LocalDiskStorage, MAX_IMAGE_BYTES, detect_image
 from app.utils.enums import MembershipRole, MembershipStatus, UserRole
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"test"
+
+
+def test_empty_upload_dir_uses_the_default():
+    assert Settings(GALLERY_UPLOAD_DIR="").GALLERY_UPLOAD_DIR == DEFAULT_GALLERY_UPLOAD_DIR
+
+
+@pytest.mark.parametrize("key", ["0x" + "a" * 30 + ".png", "+" + "a" * 31 + ".png", "../" + "a" * 29 + ".png", "a" * 32 + ".png\n", "a" * 32 + ".gif"])
+def test_malformed_storage_keys_are_rejected(tmp_path: Path, key):
+    with pytest.raises(ValueError):
+        LocalDiskStorage(tmp_path).path(key)
 
 
 def test_magic_bytes_and_private_storage(tmp_path: Path):
