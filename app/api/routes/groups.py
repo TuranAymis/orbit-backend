@@ -1,8 +1,10 @@
 from uuid import UUID
 
 from fastapi import APIRouter, BackgroundTasks, Query, Response, status
+from sqlalchemy import select
 
 from app.api.deps import CurrentAdmin, CurrentUser, DBSession, OptionalCurrentUser
+from app.core.config import settings
 from app.core.exceptions import AuthorizationError
 from app.crud import chat_room_state as chat_room_state_crud
 from app.crud import event as event_crud
@@ -11,6 +13,8 @@ from app.crud import group_moderator as group_moderator_crud
 from app.crud import membership as membership_crud
 from app.crud import user as user_crud
 from app.api.routes.events import can_create_events_in_group
+from app.models.group import Group
+from app.models.group_gallery_image import GroupGalleryImage
 from app.schemas.group import GroupCreate, GroupRead, GroupUpdate
 from app.schemas.group import (
     GroupDetailResponse,
@@ -25,6 +29,7 @@ from app.schemas.group import (
 )
 from app.utils.enums import ChatRoomType, MembershipRole, MembershipStatus
 from app.services.badge_service import evaluate_badges_best_effort
+from app.services.storage import LocalDiskStorage
 from datetime import UTC, datetime
 
 
@@ -165,7 +170,15 @@ def delete_group(
         room_type=ChatRoomType.GROUP,
         room_id=group_id,
     )
+    # Uploads take the same lock, so no image can be added between this read and the delete.
+    db.execute(select(Group.id).where(Group.id == group_id).with_for_update())
+    gallery_keys = db.scalars(
+        select(GroupGalleryImage.storage_key).where(GroupGalleryImage.group_id == group_id)
+    ).all()
     group_crud.delete_group(db, db_obj=group)
+    storage = LocalDiskStorage(settings.GALLERY_UPLOAD_DIR)
+    for key in gallery_keys:
+        storage.delete(key)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
