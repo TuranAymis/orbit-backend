@@ -31,6 +31,11 @@ ORBIT_TEST_DATABASE_URL=postgresql+psycopg://orbit:orbit@localhost:5432/orbit_te
 ```
 `ORBIT_TEST_DATABASE_URL`'i `.env`'e yazma (ayarlar sınıfı bilinmeyen anahtarı kabul etmez); shell'de ver.
 
+Lint (veritabanı ve ek paket istemez):
+```bash
+python scripts/lint.py
+```
+
 ## Dış servisler
 - E-posta: `EMAIL_SENDER_MODE=console` (varsayılan) doğrulama kodlarını loga yazar, SMTP gerekmez.
 - Web Push: `VAPID_*` boşsa push'lar gönderilmez, loglanır.
@@ -42,4 +47,4 @@ docker compose down -v        # veritabanını tamamen siler (orbit-db-data volu
 ```
 
 ## Canlıya alırken
-Production PostgreSQL, hosting ve domain henüz seçilmedi; canlıya alırken karar verilecek. Bu compose dosyası yalnız lokal geliştirme içindir, production ayarı değildir.
+Production PostgreSQL, hosting ve domain henüz seçilmedi; canlıya alırken karar verilecek. Yayın kapısı: `docs/DEPLOY.md`. Bu compose dosyası yalnız lokal geliştirme içindir, production ayarı değildir.

@@ -21,9 +21,11 @@ Yerel sosyal topluluk ve etkinlik platformu Orbit'in FastAPI arka ucu: kimlik do
   Lokal compose ile: `ORBIT_TEST_DATABASE_URL=postgresql+psycopg://orbit:orbit@localhost:5432/orbit_test python -m pytest`; ya da ayrı container:
   `docker run -d --name orbit-test-pg -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=pw -e POSTGRES_DB=orbit_test -p 55433:5432 postgres:16`
   `ORBIT_TEST_DATABASE_URL=postgresql+psycopg://postgres:pw@localhost:55433/orbit_test python -m pytest`
+- Lint: `python scripts/lint.py` (yalnız standart kütüphane; sözdizimi, tanımsız ad, kullanılmayan import, çıplak `except`, unutulmuş `breakpoint()`)
 - VAPID anahtarı üretme: `python scripts/generate_vapid_keys.py`
 - Yedek/geri yükleme: `scripts/db_backup.sh`, `scripts/db_restore.sh`, `scripts/db_restore_check.sh` (bkz. `docs/backup-restore.md`)
-- CI (`.github/workflows/ci.yml`): PR'da ve `main`'e push'ta Postgres 16 servisiyle `pytest`; deploy adımı yok.
+- CI (`.github/workflows/ci.yml`): PR'da ve `main`'e push'ta lint ve Postgres 16 servisiyle `pytest`.
+- Yayın kapısı (`.github/workflows/deploy.yml`): yalnız elle çalışır, varsayılanı yalnız kontroldür; yayın hedefi henüz tanımlı değil. Ajan bu workflow'u çalıştırmaz (`docs/DEPLOY.md`).
 
 ## Yapı
 - `app/main.py` — uygulama girişi; `app/api/routes/` — HTTP ve WebSocket uçları (`chat_ws.py`)

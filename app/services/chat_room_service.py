@@ -18,7 +18,6 @@ from app.models.chat_room_state import ChatRoomState
 from app.models.event import Event
 from app.models.group import Group
 from app.models.membership import Membership
-from app.models.notification import Notification
 from app.models.push import NotificationPreference
 from app.models.user import User
 from app.schemas.chat_room import (
