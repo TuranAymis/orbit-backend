@@ -37,6 +37,7 @@ Yerel sosyal topluluk ve etkinlik platformu Orbit'in FastAPI arka ucu: kimlik do
 - Ana domain modellerinde UUID birincil anahtar; CRUD ve servis katmanı ayrı.
 - Şema değişikliği Alembic migration'ı ile yapılır; production veritabanına migration uygulamak kullanıcı kapısıdır (Karar Bekliyor).
 - Operasyon logunda yalnız beyaz listedeki alanlar yazılır; yol, sorgu, başlık, gövde, token ve e-posta yazılmaz (`docs/observability.md`).
+- Analitik olaylarına kimlik ve serbest metin eklenmez; olaylar ve funnel `docs/analytics.md`, özet `python -m app.analytics_report <log>`.
 - Production güvenlik ayarları: `docs/security-checklist.md`.
 - Repo herkese açık: `.env`, gerçek anahtar ve kimlik bilgisi commit edilmez; örnekler yer tutucu değerle yazılır.
 

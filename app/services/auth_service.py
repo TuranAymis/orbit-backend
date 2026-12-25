@@ -3,6 +3,7 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
+from app.core import analytics
 from app.core.config import settings
 from app.core.exceptions import (
     AppException,
@@ -176,6 +177,7 @@ def register_user(
         ip_address=ip_address,
         user_agent=user_agent,
     )
+    analytics.track(analytics.SIGNUP_COMPLETED)
     _issue_email_verification_code(
         db,
         user=user,
@@ -250,7 +252,9 @@ def login_user(
         ip_address=ip_address,
         user_agent=user_agent,
     )
-    return issue_access_token(user)
+    token = issue_access_token(user)
+    analytics.track(analytics.LOGIN_SUCCEEDED)
+    return token
 
 
 def verify_email_code(
@@ -337,6 +341,7 @@ def verify_email_code(
         ip_address=ip_address,
         user_agent=user_agent,
     )
+    analytics.track(analytics.SIGNUP_VERIFIED)
     return AuthActionResponse(message="Account verified successfully")
 
 

@@ -3,6 +3,7 @@ from datetime import date
 from fastapi import APIRouter, Query
 
 from app.api.deps import DBSession
+from app.core import analytics
 from app.schemas.discover import DiscoverQueryParams, DiscoverResponse
 from app.services import discover_service
 
@@ -54,7 +55,24 @@ def get_discover(
         nearby_events_sort=nearby_events_sort,
         new_groups_sort=new_groups_sort,
     )
-    return discover_service.get_discover_feed(db, params=params)
+    feed = discover_service.get_discover_feed(db, params=params)
+    analytics.track(
+        analytics.DISCOVER_VIEWED,
+        surface="feed",
+        has_category=bool(category),
+        has_city=bool(city),
+        has_date=date_from is not None or date_to is not None,
+        has_results=any(
+            section.items
+            for section in (
+                feed.trending_groups,
+                feed.upcoming_events,
+                feed.nearby_events,
+                feed.new_groups,
+            )
+        ),
+    )
+    return feed
 
 @router.get("/nearby")
 def get_nearby_events(
@@ -65,4 +83,13 @@ def get_nearby_events(
     category: str | None = Query(default=None),
 ) -> list[dict]:
     from app.services.location_discovery import nearby_events
-    return nearby_events(db, lat=lat, lon=lon, radius_km=radius_km, category=category)
+    events = nearby_events(db, lat=lat, lon=lon, radius_km=radius_km, category=category)
+    analytics.track(
+        analytics.DISCOVER_VIEWED,
+        surface="nearby",
+        has_category=bool(category),
+        has_city=False,
+        has_date=False,
+        has_results=bool(events),
+    )
+    return events
