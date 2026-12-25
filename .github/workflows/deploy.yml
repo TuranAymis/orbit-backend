@@ -1,0 +1,60 @@
+# Manual production gate. Never runs on push. See docs/DEPLOY.md.
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      onay:
+        description: "Leave empty to run the checks only. Type YAYINLA to publish."
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  authorize:
+    name: Validate request
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      publish: ${{ steps.request.outputs.publish }}
+    steps:
+      - name: Validate confirmation and branch
+        id: request
+        env:
+          CONFIRMATION: ${{ inputs.onay }}
+        run: |
+          if [ -z "$CONFIRMATION" ]; then
+            echo "No confirmation given: checks only, nothing will be published."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          elif [ "$CONFIRMATION" != "YAYINLA" ]; then
+            echo "::error::Confirmation must be exactly YAYINLA."
+            exit 1
+          elif [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::Production can only be published from main."
+            exit 1
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  checks:
+    name: Checks
+    needs: authorize
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    name: Publish to production
+    # A failed or skipped dependency skips this job. Do not add always() here.
+    needs: [authorize, checks]
+    if: needs.authorize.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    steps:
+      # No hosting target exists yet. Fail instead of reporting a publish that did not happen.
+      - name: Publish
+        run: |
+          echo "::error::No production target is configured. Nothing was published. See docs/DEPLOY.md."
+          exit 1

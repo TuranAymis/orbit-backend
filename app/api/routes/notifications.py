@@ -68,7 +68,7 @@ def mark_notification_read(
     notification_crud.mark_notification_as_read(db, notification=notification)
     return NotificationMarkReadResponse(success=True)
 
-from fastapi import BackgroundTasks, HTTPException, Request
+from fastapi import HTTPException, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from app.models.push import NotificationPreference, PushSubscription

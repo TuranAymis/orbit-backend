@@ -1,8 +1,9 @@
 ## Canlı Proje Özeti
 
-**Durum (17 Aralık 2026):** Testte; yayında değil. CI her PR'da Postgres 16 ile tüm pytest paketini çalıştırıyor. Production veritabanı, backend hosting ve domain kurulmadı; rozet (`b5c6d7e8f901`) ve grup galerisi (`c6d7e8f901ab`) migration'ları production'a uygulanmadı. GitHub'da 13 açık issue var.
+**Durum (25 Aralık 2026):** Testte; yayında değil. CI her PR'da lint ve Postgres 16 ile tüm pytest paketini çalıştırıyor; elle başlatılan yayın kapısı var, yayın hedefi tanımlı değil. Production veritabanı, backend hosting ve domain kurulmadı; rozet (`b5c6d7e8f901`) ve grup galerisi (`c6d7e8f901ab`) migration'ları production'a uygulanmadı. Açık işler GitHub issue'larındadır.
 
 **Son Tamamlananlar:**
+- CI'a lint ve kontroller geçmeden yayınlamayan elle yayın kapısı (`[ORBIT] [05]`, 25 Aralık); ayrıntı `docs/DEPLOY.md`.
 - Grup galerisi: yükleme, listeleme, silme, yetki ve dosya kontrolleri (`[ORBIT] [03]`, 17 Aralık); ayrıntı `docs/group-gallery.md`.
 - Bağımlılıksız yapılandırılmış operasyon logu (PR #17, `[ORBIT] [06]`, 2 Aralık); frontend hata takibi ve dış alarm kanalı bu PR'ın dışında kaldı.
 - Notion iş analizi repoya taşındı, canlı özet eklendi (PR #16, 2 Aralık).
@@ -10,6 +11,7 @@
 - PostgreSQL tabanlı API entegrasyon testleri CI'da (9 Ekim).
 
 **Senden Beklenenler:**
+- `#2` `[ORBIT] [05]` CI/CD yayın kapısı PR'ının birleştirme kararı.
 - `#14` `[ORBIT] [15]` Gerçek cihazda web push ve VAPID testi (önce test ortamı).
 - `#12` `[ORBIT] [07]` Ürün analitiği olaylarını tanımla.
 - Production PostgreSQL, backend hosting (Render / Fly.io / Railway) ve domain kararları (`#6`–`#9`); rozet ve galeri migration'larının production'a uygulanması (`#7`); galeri dosyaları için kalıcı disk.

@@ -7,11 +7,29 @@ on:
   pull_request:
     branches:
       - main
+  # deploy.yml runs these same checks before it may publish.
+  workflow_call:
 
 permissions:
   contents: read
 
 jobs:
+  lint:
+    name: Python lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run lint
+        run: python scripts/lint.py
+
   test:
     name: Python tests
     runs-on: ubuntu-latest
