@@ -4,6 +4,7 @@ from fastapi import APIRouter, BackgroundTasks, Query, Response, status
 from sqlalchemy import select
 
 from app.api.deps import CurrentAdmin, CurrentUser, DBSession, OptionalCurrentUser
+from app.core import analytics
 from app.core.config import settings
 from app.core.exceptions import AuthorizationError
 from app.crud import chat_room_state as chat_room_state_crud
@@ -102,13 +103,14 @@ def get_group(group_id: UUID, db: DBSession, current_user: CurrentUser) -> Group
         group_id=group.id,
         from_time=datetime.now(UTC),
     )
-    return GroupDetailResponse(
+    is_joined = membership is not None and membership.status == MembershipStatus.ACTIVE
+    response = GroupDetailResponse(
         id=group.id,
         name=group.name,
         description=group.description,
         cover_image_url=group.cover_image_url,
         member_count=member_count,
-        is_joined=membership is not None and membership.status == MembershipStatus.ACTIVE,
+        is_joined=is_joined,
         category=group.category,
         location=group.location,
         can_create_events=can_create_events_in_group(db, group.id, current_user),
@@ -132,6 +134,8 @@ def get_group(group_id: UUID, db: DBSession, current_user: CurrentUser) -> Group
             for member in members[:5]
         ],
     )
+    analytics.track(analytics.GROUP_VIEWED, is_member=is_joined)
+    return response
 
 
 @router.put("/{group_id}", response_model=GroupRead)
@@ -196,6 +200,11 @@ def join_group(
     )
     if existing_membership is not None and existing_membership.status == MembershipStatus.BANNED:
         raise AuthorizationError("You are banned from this group.")
+    # Read before the update below, which changes this same object (pending -> active).
+    was_active = (
+        existing_membership is not None
+        and existing_membership.status == MembershipStatus.ACTIVE
+    )
     membership_crud.ensure_group_membership(
         db,
         user_id=current_user.id,
@@ -203,6 +212,8 @@ def join_group(
         role=MembershipRole.MEMBER,
         status=MembershipStatus.ACTIVE,
     )
+    if not was_active:
+        analytics.track(analytics.GROUP_JOINED)
     evaluate_badges_best_effort(db, current_user.id)
     return GroupMembershipMutationResponse(
         success=True,

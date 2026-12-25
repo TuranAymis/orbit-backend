@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     VAPID_PRIVATE_KEY: str | None = None
     VAPID_SUBJECT: str | None = None
     DEBUG: bool = True
+    ANALYTICS_MODE: Literal["off", "log"] = "log"
     DATABASE_URL: str = "postgresql+psycopg://postgres:123456@localhost:5432/orbit_db"
     GALLERY_UPLOAD_DIR: Path = DEFAULT_GALLERY_UPLOAD_DIR
     GALLERY_MAX_IMAGES_PER_GROUP: int = Field(default=50, ge=1)

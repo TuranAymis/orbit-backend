@@ -19,6 +19,7 @@ from app.api.routes.payments import router as payments_router
 from app.api.routes.profile import router as profile_router
 from app.api.routes.settings import router as settings_router
 from app.api.routes.users import router as users_router
+from app.core.analytics import configure_analytics
 from app.core.config import settings, validate_production_settings
 from app.core.exceptions import AppException
 from app.core.operational_log import OperationalLogMiddleware, configure_operational_logging
@@ -50,6 +51,7 @@ class SecurityHeadersMiddleware:
 
 validate_production_settings(settings)
 configure_operational_logging()
+configure_analytics(settings.ANALYTICS_MODE)
 
 app = FastAPI(
     title=settings.APP_NAME,

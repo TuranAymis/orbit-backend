@@ -5,6 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import CurrentAdmin, CurrentUser, DBSession, OptionalCurrentUser
+from app.core import analytics
 from app.core.exceptions import AuthorizationError
 from app.crud import chat_room_state as chat_room_state_crud
 from app.crud import event as event_crud
@@ -218,7 +219,7 @@ def get_event(
     event = event_crud.get_event(db, event_id)
     participants = event_crud.list_event_participants(db, event_id=event.id)
     attendee_count = len(participants)
-    return EventDetailResponse(
+    response = EventDetailResponse(
         id=event.id,
         title=event.title,
         description=event.description,
@@ -251,6 +252,8 @@ def get_event(
             for participant in participants[:5]
         ],
     )
+    analytics.track(analytics.EVENT_VIEWED, authenticated=current_user is not None)
+    return response
 
 
 @router.put("/{event_id}", response_model=EventRead)
@@ -305,6 +308,8 @@ def join_event(
         user_id=current_user.id,
     )
     event_crud.ensure_event_participant(db, event_id=event_id, user_id=current_user.id)
+    if existing_participant is None:
+        analytics.track(analytics.EVENT_JOINED)
     evaluate_badges_best_effort(db, current_user.id)
     return EventAttendanceMutationResponse(
         success=True,
