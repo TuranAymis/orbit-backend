@@ -71,6 +71,8 @@ class AnalyticsEvent:
         # Rejected names and values are not repeated in the message: they may be personal.
         if schema is None:
             raise ValueError("unknown analytics event")
+        if not isinstance(self.properties, Mapping):
+            raise ValueError("analytics properties must be a mapping")
         if set(self.properties) != set(schema):
             raise ValueError("analytics properties do not match the event schema")
         for key, value in self.properties.items():

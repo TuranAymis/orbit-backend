@@ -72,6 +72,25 @@ def test_anything_outside_the_schema_is_dropped_without_leaking(name, properties
     assert "SYNTHETIC" not in str(error.value) and "@" not in str(error.value)
 
 
+@pytest.mark.parametrize(
+    ("name", "properties"),
+    [
+        (analytics.SIGNUP_COMPLETED, []),
+        (analytics.SIGNUP_COMPLETED, ""),
+        (analytics.SIGNUP_COMPLETED, None),
+        (analytics.GROUP_VIEWED, ["is_member"]),
+    ],
+)
+def test_properties_that_are_not_a_mapping_are_rejected(name, properties) -> None:
+    with pytest.raises(ValueError, match="must be a mapping"):
+        analytics.AnalyticsEvent(name, properties)
+
+    line = json.dumps({"logger": analytics.STREAM_NAME, "event": name, "properties": properties})
+    summary = analytics_report.summarize([line])
+    assert sum(summary["events"].values()) == 0
+    assert summary["unreadable_analytics_lines"] == 1
+
+
 def test_no_event_defines_an_identifier_or_free_text_property() -> None:
     for schema in analytics.EVENT_SCHEMA.values():
         for key, allowed in schema.items():
@@ -144,6 +163,7 @@ def test_summary_counts_events_discover_usage_and_funnel_ratios(tmp_path, capsys
     assert summary["events"]["signup_completed"] == 4
     assert summary["events"]["login_succeeded"] == 0
     assert sum(summary["events"].values()) == 10
+    assert summary["unreadable_analytics_lines"] == 2
     assert summary["discover"] == {
         "has_category": 2, "has_results": 1, "surface_feed": 1, "surface_nearby": 1,
     }
@@ -153,3 +173,47 @@ def test_summary_counts_events_discover_usage_and_funnel_ratios(tmp_path, capsys
         {"event": "group_joined", "count": 1, "ratio_to_previous": 0.333},
         {"event": "event_joined", "count": 0, "ratio_to_previous": 0.0},
     ]
+
+
+LOGIN_LINE = '{"logger":"orbit.analytics","event":"login_succeeded","properties":{}}'
+
+
+@pytest.mark.parametrize(
+    "prefix",
+    [
+        "",
+        "api-1  | ",
+        "api-1  | 2026-12-25T15:00:00.123456789Z ",
+        "\x1b[36mapi-1  | \x1b[0m",
+    ],
+)
+def test_summary_reads_lines_with_a_docker_compose_prefix(prefix) -> None:
+    summary = analytics_report.summarize([prefix + LOGIN_LINE + "\n"])
+
+    assert summary["events"]["login_succeeded"] == 1
+    assert summary["unreadable_analytics_lines"] == 0
+
+
+def test_summary_reports_analytics_lines_it_cannot_read() -> None:
+    wrapped = json.dumps({"log": LOGIN_LINE + "\n", "stream": "stderr"})
+
+    summary = analytics_report.summarize([wrapped, LOGIN_LINE + " trailing", "other text"])
+
+    assert summary["events"]["login_succeeded"] == 0
+    assert summary["unreadable_analytics_lines"] == 2
+
+
+def test_summary_survives_invalid_utf8_on_standard_input(monkeypatch, capsys) -> None:
+    raw = io.BytesIO(b"\xff\xfe broken\n" + LOGIN_LINE.encode() + b"\n")
+    monkeypatch.setattr("sys.stdin", io.TextIOWrapper(raw, encoding="utf-8", errors="strict"))
+
+    assert analytics_report.main([]) == 0
+
+    assert json.loads(capsys.readouterr().out)["events"]["login_succeeded"] == 1
+
+
+def test_summary_always_states_the_discover_limits() -> None:
+    notes = " ".join(analytics_report.summarize([])["notes"])
+
+    assert "web client" in notes
+    assert "group_discovery" in notes and "event_discovery" in notes
