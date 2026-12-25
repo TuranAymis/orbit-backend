@@ -32,4 +32,4 @@ Kapının sınırları:
 Sır değerleri repoya yazılmaz; `production` ortamının gizli değerleri olarak girilir.
 
 ## Geri alma
-Önceki sağlam sürüm yeniden yayınlanır. Migration kendiliğinden geri alınmaz; şema geri dönecekse yedekten geri yüklenir (`docs/backup-restore.md`).
+Kapı yalnız `main`'den yayınlar. Bu yüzden hatalı değişiklik `git revert` içeren bir PR ile geri alınır ve `main` yeniden yayınlanır. Migration kendiliğinden geri alınmaz; şema geri dönecekse yedekten geri yüklenir (`docs/backup-restore.md`).

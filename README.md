@@ -1,6 +1,6 @@
 ## Canlı Proje Özeti
 
-**Durum (25 Aralık 2026):** Testte; yayında değil. CI her PR'da lint ve Postgres 16 ile tüm pytest paketini çalıştırıyor; elle başlatılan yayın kapısı var, yayın hedefi tanımlı değil. Production veritabanı, backend hosting ve domain kurulmadı; rozet (`b5c6d7e8f901`) ve grup galerisi (`c6d7e8f901ab`) migration'ları production'a uygulanmadı. GitHub'da 13 açık issue var.
+**Durum (25 Aralık 2026):** Testte; yayında değil. CI her PR'da lint ve Postgres 16 ile tüm pytest paketini çalıştırıyor; elle başlatılan yayın kapısı var, yayın hedefi tanımlı değil. Production veritabanı, backend hosting ve domain kurulmadı; rozet (`b5c6d7e8f901`) ve grup galerisi (`c6d7e8f901ab`) migration'ları production'a uygulanmadı. Açık işler GitHub issue'larındadır.
 
 **Son Tamamlananlar:**
 - CI'a lint ve kontroller geçmeden yayınlamayan elle yayın kapısı (`[ORBIT] [05]`, 25 Aralık); ayrıntı `docs/DEPLOY.md`.
