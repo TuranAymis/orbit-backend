@@ -9,8 +9,9 @@
 - Rozet sistemi ve gerçek Web Push teslimi (`pywebpush` + VAPID, 16 Ekim); gerçek cihazda doğrulanmadı.
 - PostgreSQL tabanlı API entegrasyon testleri CI'da (9 Ekim).
 
+**MVP:** Kapsam `docs/PRODUCT_ANALYSIS.md` içinde, kabul maddeleri `docs/mvp/kabul.json` dosyasında; canlı sorusu `#34` ile gelir.
+
 **Senden Beklenenler:**
-- `#14` `[ORBIT] [15]` Gerçek cihazda web push ve VAPID testi (önce test ortamı).
 - `#12` `[ORBIT] [07]` Ürün analitiği olaylarını tanımla.
 - Production PostgreSQL, backend hosting (Render / Fly.io / Railway) ve domain kararları (`#6`–`#9`); rozet ve galeri migration'larının production'a uygulanması (`#7`); galeri dosyaları için kalıcı disk.
 - `#4` `[ORBIT] [09]` Premium ödeme sınırı (ürün/fiyat kararı).

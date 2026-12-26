@@ -18,3 +18,25 @@ Yalnız repoda yazılı ya da kodda/git geçmişinde görünen kararlar. Yeni te
 | 17.12.2026 | Yüklemeyi etkin üyeler yapar; silmeyi yükleyen, grup sahibi/yöneticisi, gruba atanmış moderatör ve global `admin` yapar | Mevcut grup rolleriyle en dar yetki | Platform `moderator` rolüne silme hakkı (ürün kararı, açık) | `docs/group-gallery.md`, issue #5 |
 
 TODO (Turan): "–" tarihli kararların tarihi repoda yazılı değil. Backend hosting seçimi (Render / Fly.io / Railway) karar bekliyor.
+
+## MVP kapsamı kararları (27 Aralık 2026)
+
+- **Senin yerine karar:** MVP yalnız web'dir; mobil uygulama ve mobil push sonraya kalır.
+  - Neden: Yazılı Web MVP listesinin kodu büyük ölçüde hazır; mobil push dış hesap ister.
+  - Alternatif: Web ile mobili birlikte çıkarmak.
+
+- **Senin yerine karar:** MVP'de ödeme ve satın alma ekranı yok; üyelik kodu silinmez, ekran gizlenir. Fiyat kararı verilmedi.
+  - Neden: Gerçek ödeme lansmandan sonraya yazılı; ekrandaki fiyatlar ve özellikler gerçek değil.
+  - Alternatif: Ekranı "yakında" etiketiyle göstermek.
+
+- **Senin yerine karar:** Grubu yalnız yönetici, etkinliği yönetici ve atanmış moderatör açar; bugünkü davranış korunur.
+  - Neden: Şikâyet ve engelleme yokken içerik denetimli kalır, ek iş istemez.
+  - Alternatif: Her kullanıcının grup açması; şikâyet ve engelleme işini de getirir.
+
+- **Senin yerine karar:** İlk tasarım kartı açılmaz.
+  - Neden: Web ekranları kodlanmış; MVP yeni ekran istemiyor.
+  - Alternatif: Bütün ekranları yeniden tasarlamak.
+
+- **Senin yerine karar:** Galeri görselinden konum bilgisini temizleme MVP'ye girer.
+  - Neden: Fotoğraftaki kesin konum grup üyelerine gidebilir.
+  - Alternatif: Sınırı yalnız belgede bırakmak.

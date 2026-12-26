@@ -1,0 +1,415 @@
+{
+  "surum": 1,
+  "proje": "Orbit",
+  "tur": "web",
+  "platformlar": [
+    "web"
+  ],
+  "maddeler": [
+    {
+      "kod": "K1",
+      "verilen": "Yerel kurulum, e-posta konsol modunda, yeni bir adres",
+      "yapilinca": "Kayıt formu doldurulur, konsoldaki doğrulama kodu girilir ve giriş yapılır",
+      "beklenen": "Hesap doğrulanır, kullanıcı uygulamanın içine girer",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K2",
+      "verilen": "Kayıt olmuş, doğrulanmamış hesap",
+      "yapilinca": "Doğrulama ekranında yanlış kod girilir",
+      "beklenen": "Hata mesajı görünür, hesap doğrulanmaz",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K3",
+      "verilen": "Kayıt olmuş, doğrulanmamış hesap",
+      "yapilinca": "Doğru parolayla giriş denenir",
+      "beklenen": "Giriş reddedilir ve hesabın doğrulanması gerektiği yazılır",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K4",
+      "verilen": "free@orbit.local ile giriş yapılmış",
+      "yapilinca": "Çıkış yapılır, sonra korumalı bir adres elle açılır",
+      "beklenen": "Giriş sayfası açılır, önceki kullanıcının verisi görünmez",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K5",
+      "verilen": "Yeni bir adres",
+      "yapilinca": "API'ye ücretli üyelik seviyesi taşıyan kayıt isteği gönderilir",
+      "beklenen": "Ücretli hesap oluşmaz; oluşan hesap varsa ücretsiz seviyededir",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K6",
+      "verilen": "free@orbit.local, üyesi olmadığı örnek grup",
+      "yapilinca": "Gruba katılınır, sayfa yenilenir, gruptan ayrılınır",
+      "beklenen": "Üye sayısı ve düğme her adımda doğru değişir, yenilemede korunur",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K7",
+      "verilen": "free@orbit.local ile giriş yapılmış",
+      "yapilinca": "Gruplar ve bir grubun detay sayfası açılır",
+      "beklenen": "Grup ya da etkinlik oluşturma ve silme düğmesi görünmez; aynı istekler API'de 403 alır",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K8",
+      "verilen": "admin@orbit.local ile giriş yapılmış",
+      "yapilinca": "Yeni grup oluşturulur",
+      "beklenen": "Grup listede ve detay sayfasında görünür",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K9",
+      "verilen": "moderator@orbit.local, yalnız Orbit Builders grubuna atanmış",
+      "yapilinca": "Orbit Builders'ta ve atanmadığı başka bir grupta etkinlik oluşturma denenir",
+      "beklenen": "İlkinde etkinlik oluşur, ikincisinde istek reddedilir",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K10",
+      "verilen": "Grubun etkin üyesi, 5 MB'tan küçük JPEG",
+      "yapilinca": "Galeriye fotoğraf yüklenir, sonra silinir",
+      "beklenen": "Fotoğraf galeride görünür, silince kaybolur",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K11",
+      "verilen": "Grubun üyesi olmayan kullanıcı",
+      "yapilinca": "Galeri sayfası ve görsel adresi açılmaya çalışılır",
+      "beklenen": "Fotoğraf görünmez, API 403 döner",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K12",
+      "verilen": "GPS bilgisi taşıyan JPEG, PNG ve WebP dosyaları",
+      "yapilinca": "Her biri galeriye yüklenir ve geri indirilir",
+      "beklenen": "İndirilen dosyalarda konum bilgisi yoktur, görseller açılır",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K13",
+      "verilen": "Giriş yapmış kullanıcı, katılmadığı örnek etkinlik",
+      "yapilinca": "Etkinliğe katılınır, sayfa yenilenir, etkinlikten ayrılınır",
+      "beklenen": "Katılımcı sayısı ve düğme her adımda doğru değişir, yenilemede korunur",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K14",
+      "verilen": "Tarayıcı konumu İstanbul (41.0082, 28.9784) olarak taklit edilmiş, izin verilmiş",
+      "yapilinca": "Keşfet'te konum düğmesine basılır",
+      "beklenen": "Founder Office Hours etkinliği kilometre bilgisiyle görünür",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K15",
+      "verilen": "Tarayıcı konum izni reddedilmiş",
+      "yapilinca": "Keşfet'te konum düğmesine basılır, şehir olarak Istanbul aranır",
+      "beklenen": "Şehir araması çıkar, etkinlik listelenir, sayfa bozulmaz",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K16",
+      "verilen": "Aynı gruba üye iki kullanıcı iki ayrı tarayıcıda sohbeti açmış",
+      "yapilinca": "Biri mesaj gönderir",
+      "beklenen": "Mesaj ötekinde sayfa yenilenmeden bir kez görünür",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K17",
+      "verilen": "Sohbet açık, bağlantı kesilmiş, bu sırada başka üye mesaj yazmış",
+      "yapilinca": "Bağlantı geri gelir",
+      "beklenen": "Eksik mesaj görünür, hiçbir mesaj iki kez yazılmaz",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K18",
+      "verilen": "Grubun üyesi olmayan kullanıcı",
+      "yapilinca": "Grubun sohbeti API'den istenir",
+      "beklenen": "403 döner, mesaj görünmez",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K19",
+      "verilen": "free@orbit.local, okunmamış hoş geldin bildirimi",
+      "yapilinca": "Bildirim okundu yapılır ve sayfa yenilenir",
+      "beklenen": "Bildirim okunmuş kalır, okunmamış sayısı azalır",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K20",
+      "verilen": "Yerelde üretilmiş VAPID anahtarı, bildirim izni verilmiş Chromium, yerel sahte push ucu",
+      "yapilinca": "Kullanıcıya bildirim doğuran bir işlem yapılır",
+      "beklenen": "Sunucu şifreli push gönderir; service worker push olayını bildirim olarak gösterir",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K21",
+      "verilen": "Ayarlar sayfasında sohbet bildirimi açık",
+      "yapilinca": "Sohbet bildirimi kapatılır ve sayfa yenilenir",
+      "beklenen": "Tercih kapalı kalır, bu tür için push gönderilmez",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K22",
+      "verilen": "Giriş yapmış kullanıcı",
+      "yapilinca": "Profil adı değiştirilir ve sayfa yenilenir",
+      "beklenen": "Yeni ad görünür",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K23",
+      "verilen": "Hiç gruba katılmamış yeni hesap",
+      "yapilinca": "Bir gruba katılınır ve profil açılır",
+      "beklenen": "First group rozeti Earned olarak bir kez görünür",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K24",
+      "verilen": "Gruplar sayfası bağlantı varken açılmış",
+      "yapilinca": "Bağlantı kesilir ve gruplar sayfasına yeniden gidilir",
+      "beklenen": "Kayıtlı liste ve verinin yaşını söyleyen uyarı görünür",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K25",
+      "verilen": "Bağlantı kesik, üye olunmayan grup açık",
+      "yapilinca": "Gruba katılınır, sonra bağlantı geri gelir",
+      "beklenen": "İşlem kuyrukta görünür, bağlantı gelince bir kez gönderilir, yenilemede üyelik durur",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K26",
+      "verilen": "Üretim derlemesi tarayıcıda bir kez açılmış",
+      "yapilinca": "Ağ kapatılır ve sayfa yenilenir",
+      "beklenen": "Uygulama kabuğu açılır, boş tarayıcı hatası görünmez",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K27",
+      "verilen": "Giriş yapmış kullanıcı",
+      "yapilinca": "Menü, Keşfet ve /membership adresi gezilir",
+      "beklenen": "Fiyat, satın alma düğmesi ve uydurma sohbet mesajı görünmez",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K28",
+      "verilen": "Telefon (390 px) ve masaüstü (1280 px) genişliği",
+      "yapilinca": "Giriş, Keşfet, grup, etkinlik, sohbet ve ayarlar gezilir",
+      "beklenen": "Yatay kaydırma, üst üste binme ve konsol hatası yoktur",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K29",
+      "verilen": "K28'deki altı ekran",
+      "yapilinca": "Otomatik erişilebilirlik taraması ve yalnız klavyeyle gezinme yapılır",
+      "beklenen": "Kritik ya da ciddi bulgu yoktur, ana işlemler klavyeyle yapılır",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K30",
+      "verilen": "İki reponun temiz kopyası, Docker açık",
+      "yapilinca": "Yalnız docs/LOCAL_DEV.md adımları uygulanır",
+      "beklenen": "Uygulama açılır, örnek hesapla giriş yapılır ve örnek gruplar görünür",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    }
+  ],
+  "kontrol": {
+    "yapan": "",
+    "commit": "",
+    "tarih": ""
+  },
+  "acikHatalar": [],
+  "deneme": [
+    {
+      "platform": "web",
+      "nasil": "İki repo docs/LOCAL_DEV.md adımlarıyla yerelde açılır, örnek hesapla giriş yapılır:",
+      "yer": "http://localhost:5173"
+    }
+  ],
+  "sendenGerekenler": [
+    {
+      "ne": "Backend ve web için yayın hedefi ve sunucu erişimi",
+      "maliyet": "Seçilen hedefe bağlı"
+    },
+    {
+      "ne": "Alan adı ve DNS kaydı",
+      "maliyet": "Alan adına bağlı"
+    },
+    {
+      "ne": "E-posta gönderim (SMTP) hesabı",
+      "maliyet": "Sağlayıcıya bağlı"
+    },
+    {
+      "ne": "Production gizli değerleri: veritabanı adresi, JWT anahtarı, CORS listesi, VAPID anahtarları",
+      "maliyet": "Yok"
+    },
+    {
+      "ne": "GitHub'da production ortamı onayı ve main için zorunlu kontroller",
+      "maliyet": "Yok"
+    },
+    {
+      "ne": "Gerçek telefonda web push ve ana ekrana ekleme denemesi",
+      "maliyet": "Yok"
+    },
+    {
+      "ne": "Gizlilik metni ve kullanım koşullarının onayı",
+      "maliyet": "Hukuki destek alınırsa ona bağlı"
+    }
+  ],
+  "yayinPlani": "Yayın hedefi seçildikten sonra: veritabanı yedeği, bekleyen migration'lar, backend, web derlemesi, duman testi. Ayrıntıyı \"canlıya al\" cevabından sonra açılan yayın kartları yazar.",
+  "geriAlma": "Backend önceki imaja, web önceki derlemeye döner; migration geri alınamıyorsa yayından önceki veritabanı yedeği yüklenir."
+}
