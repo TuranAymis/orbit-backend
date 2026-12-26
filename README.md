@@ -13,7 +13,7 @@
 
 **Senden Beklenenler:**
 - `#12` `[ORBIT] [07]` Ürün analitiği olaylarını tanımla.
-- Production PostgreSQL, backend hosting (Render / Fly.io / Railway) ve domain kararları (`#6`–`#9`); rozet ve galeri migration'larının production'a uygulanması (`#7`); galeri dosyaları için kalıcı disk.
+- Alan adı ve SMTP hesabı (canlıya alırken). Yayın hedefi belli: Turan'ın kendi sunucusu, Docker (`docs/DECISIONS.md`).
 - `#4` `[ORBIT] [09]` Premium ödeme sınırı (ürün/fiyat kararı).
 
 Ayrıntılı iş analizi, ürün kararları ve tarihsel belgeler: [`docs/PRODUCT_ANALYSIS.md`](docs/PRODUCT_ANALYSIS.md). Eylül 2026 dosya eki bu arşive gömülmedi (bkz. dosyadaki not).

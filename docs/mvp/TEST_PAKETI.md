@@ -50,8 +50,8 @@ V: verilen, Y: yapılınca, B: beklenen.
 | K17 | **V:** Sohbet açık, bağlantı kesilmiş, bu sırada başka üye mesaj yazmış **Y:** Bağlantı geri gelir **B:** Eksik mesaj görünür, hiçbir mesaj iki kez yazılmaz | DOLDUR | denenmedi | |
 | K18 | **V:** Grubun üyesi olmayan kullanıcı **Y:** Grubun sohbeti API'den istenir **B:** 403 döner, mesaj görünmez | DOLDUR | denenmedi | |
 | K19 | **V:** free@orbit.local, okunmamış hoş geldin bildirimi **Y:** Bildirim okundu yapılır ve sayfa yenilenir **B:** Bildirim okunmuş kalır, okunmamış sayısı azalır | DOLDUR | denenmedi | |
-| K20 | **V:** Yerelde üretilmiş VAPID anahtarı, bildirim izni verilmiş Chromium, yerel sahte push ucu **Y:** Kullanıcıya bildirim doğuran bir işlem yapılır **B:** Sunucu şifreli push gönderir; service worker push olayını bildirim olarak gösterir | DOLDUR | denenmedi | |
-| K21 | **V:** Ayarlar sayfasında sohbet bildirimi açık **Y:** Sohbet bildirimi kapatılır ve sayfa yenilenir **B:** Tercih kapalı kalır, bu tür için push gönderilmez | DOLDUR | denenmedi | |
+| K20 | **V:** Yerelde üretilmiş VAPID anahtarı; free@orbit.local bildirim izni vermiş ve yerel sahte push ucuna abone **Y:** moderator@orbit.local, Orbit Builders grubunda etkinlik oluşturur **B:** Sahte push ucuna şifreli istek ulaşır; service worker'a verilen push olayı "Etkinlik oluşturuldu" bildirimini gösterir | DOLDUR | denenmedi | |
+| K21 | **V:** K20'deki abonelik; free@orbit.local Ayarlar'da etkinlik bildirimini kapatmış ve sayfayı yenilemiş **Y:** moderator@orbit.local, Orbit Builders grubunda yeni bir etkinlik oluşturur **B:** Tercih yenilemede kapalı kalmıştır ve push ucuna istek gelmez; tercih açılıp yeni etkinlik oluşturulunca yeniden gelir | DOLDUR | denenmedi | |
 | K22 | **V:** Giriş yapmış kullanıcı **Y:** Profil adı değiştirilir ve sayfa yenilenir **B:** Yeni ad görünür | DOLDUR | denenmedi | |
 | K23 | **V:** Hiç gruba katılmamış yeni hesap **Y:** Bir gruba katılınır ve profil açılır **B:** First group rozeti Earned olarak bir kez görünür | DOLDUR | denenmedi | |
 | K24 | **V:** Gruplar sayfası bağlantı varken açılmış **Y:** Bağlantı kesilir ve gruplar sayfasına yeniden gidilir **B:** Kayıtlı liste ve verinin yaşını söyleyen uyarı görünür | DOLDUR | denenmedi | |
@@ -61,6 +61,8 @@ V: verilen, Y: yapılınca, B: beklenen.
 | K28 | **V:** Telefon (390 px) ve masaüstü (1280 px) genişliği **Y:** Giriş, Keşfet, grup, etkinlik, sohbet ve ayarlar gezilir **B:** Yatay kaydırma, üst üste binme ve konsol hatası yoktur | DOLDUR | denenmedi | |
 | K29 | **V:** K28'deki altı ekran **Y:** Otomatik erişilebilirlik taraması ve yalnız klavyeyle gezinme yapılır **B:** Kritik ya da ciddi bulgu yoktur, ana işlemler klavyeyle yapılır | DOLDUR | denenmedi | |
 | K30 | **V:** İki reponun temiz kopyası, Docker açık **Y:** Yalnız docs/LOCAL_DEV.md adımları uygulanır **B:** Uygulama açılır, örnek hesapla giriş yapılır ve örnek gruplar görünür | DOLDUR | denenmedi | |
+| K31 | **V:** free@orbit.local ile giriş yapılmış, ödeme kaydı yok **Y:** API'ye tamamlanmış durum taşıyan ödeme isteği, ardından üyelik yükseltme isteği gönderilir **B:** Tamamlanmış ödeme kaydı oluşmaz, yükseltme reddedilir ve hesap ücretsiz seviyede kalır | DOLDUR | denenmedi | |
+| K32 | **V:** ANALYTICS_MODE=log ile çalışan backend **Y:** Yeni hesap kayıt olur, giriş yapar ve bir gruba katılır **B:** Her işlem için logda analitik olayı bulunur; olaylarda kullanıcı ya da grup kimliği, ad ve e-posta yoktur | DOLDUR | denenmedi | |
 
 ## 6. Adım adım testler
 DOLDUR: önce 15 dakikalık ana tur (K1, K6, K13, K14, K16, K10), sonra derin testler. Gerçek telefon ve gerçek push servisi "yalnız sen" diye işaretlenir.
@@ -68,6 +70,7 @@ DOLDUR: önce 15 dakikalık ana tur (K1, K6, K13, K14, K16, K10), sonra derin te
 ## 7. Bilinen riskler ve açık hatalar
 - Arayüzde bazı metinler Türkçe, gerisi İngilizce (#32).
 - Şikâyet ve kullanıcı engelleme yok. Grup açmak yöneticide olduğu için risk sınırlı, ama halka açılıştan önce yeniden değerlendirilmeli.
+- Sohbet mesajı yalnız uygulama içi bildirim üretir, web push göndermez. Web push bugün grup ve etkinlik oluşturulunca gider.
 - Gerçek zamanlı sohbet tek sunucu süreciyle çalışır (`docs/realtime-chat.md`).
 - DOLDUR: kontrolde bulunan düşük önemli hatalar.
 
@@ -78,7 +81,6 @@ Kaynak: `docs/DECISIONS.md`, "MVP kapsamı kararları". DOLDUR: kontrol sırası
 
 | Ne | Neden | Maliyet | Ne zaman |
 |---|---|---|---|
-| Backend ve web için yayın hedefi ve sunucu erişimi | Sunucu bugün yok ya da seçilmedi (#6, #8, #9); yayın adımı hedef ister | Seçilen hedefe bağlı | "Canlıya al" dedikten sonra |
 | Alan adı ve DNS kaydı | Web ve API için HTTPS adresi gerekir | Alan adına bağlı | "Canlıya al" dedikten sonra |
 | E-posta gönderim (SMTP) hesabı | Gerçek kullanıcıya doğrulama kodu gitmesi için | Sağlayıcıya bağlı | "Canlıya al" dedikten sonra |
 | Production gizli değerleri: veritabanı adresi, JWT anahtarı, CORS listesi, VAPID anahtarları | Gizli değer repoya girmez; değerler sunucuda verilir | Yok | "Canlıya al" dedikten sonra |
@@ -87,4 +89,4 @@ Kaynak: `docs/DECISIONS.md`, "MVP kapsamı kararları". DOLDUR: kontrol sırası
 | Gizlilik metni ve kullanım koşullarının onayı | Gerçek kullanıcının e-postası, mesajı ve fotoğrafı saklanacak | Hukuki destek alınırsa ona bağlı | "Canlıya al" dedikten sonra |
 
 ## 10. Yayın planı ve geri alma
-Yayın hedefi seçildikten sonra: veritabanı yedeği, bekleyen migration'lar, backend, web derlemesi, duman testi. Ayrıntıyı "canlıya al" cevabından sonra açılan yayın kartları yazar. Geri alma: Backend önceki imaja, web önceki derlemeye döner; migration geri alınamıyorsa yayından önceki veritabanı yedeği yüklenir. DOLDUR: yayınlanacak commit'ler.
+Hedef Turan'ın kendi sunucusu, Docker ile. Önce repo hazırlığı (üretim imajı, sunucu compose dosyası, yayın betiği), sonra veritabanı yedeği, bekleyen migration'lar, backend, web derlemesi ve duman testi. Kartlar "canlıya al" cevabından sonra açılır. Geri alma: Backend önceki imaja, web önceki derlemeye döner; migration geri alınamıyorsa yayından önceki veritabanı yedeği yüklenir. DOLDUR: yayınlanacak commit'ler.

@@ -236,9 +236,9 @@
     },
     {
       "kod": "K20",
-      "verilen": "Yerelde üretilmiş VAPID anahtarı, bildirim izni verilmiş Chromium, yerel sahte push ucu",
-      "yapilinca": "Kullanıcıya bildirim doğuran bir işlem yapılır",
-      "beklenen": "Sunucu şifreli push gönderir; service worker push olayını bildirim olarak gösterir",
+      "verilen": "Yerelde üretilmiş VAPID anahtarı; free@orbit.local bildirim izni vermiş ve yerel sahte push ucuna abone",
+      "yapilinca": "moderator@orbit.local, Orbit Builders grubunda etkinlik oluşturur",
+      "beklenen": "Sahte push ucuna şifreli istek ulaşır; service worker'a verilen push olayı \"Etkinlik oluşturuldu\" bildirimini gösterir",
       "zorunlu": true,
       "yontem": "otomatik",
       "sonuc": {
@@ -248,9 +248,9 @@
     },
     {
       "kod": "K21",
-      "verilen": "Ayarlar sayfasında sohbet bildirimi açık",
-      "yapilinca": "Sohbet bildirimi kapatılır ve sayfa yenilenir",
-      "beklenen": "Tercih kapalı kalır, bu tür için push gönderilmez",
+      "verilen": "K20'deki abonelik; free@orbit.local Ayarlar'da etkinlik bildirimini kapatmış ve sayfayı yenilemiş",
+      "yapilinca": "moderator@orbit.local, Orbit Builders grubunda yeni bir etkinlik oluşturur",
+      "beklenen": "Tercih yenilemede kapalı kalmıştır ve push ucuna istek gelmez; tercih açılıp yeni etkinlik oluşturulunca yeniden gelir",
       "zorunlu": true,
       "yontem": "otomatik",
       "sonuc": {
@@ -365,6 +365,30 @@
         "web": "denenmedi"
       },
       "kanit": ""
+    },
+    {
+      "kod": "K31",
+      "verilen": "free@orbit.local ile giriş yapılmış, ödeme kaydı yok",
+      "yapilinca": "API'ye tamamlanmış durum taşıyan ödeme isteği, ardından üyelik yükseltme isteği gönderilir",
+      "beklenen": "Tamamlanmış ödeme kaydı oluşmaz, yükseltme reddedilir ve hesap ücretsiz seviyede kalır",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K32",
+      "verilen": "ANALYTICS_MODE=log ile çalışan backend",
+      "yapilinca": "Yeni hesap kayıt olur, giriş yapar ve bir gruba katılır",
+      "beklenen": "Her işlem için logda analitik olayı bulunur; olaylarda kullanıcı ya da grup kimliği, ad ve e-posta yoktur",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
     }
   ],
   "kontrol": {
@@ -381,10 +405,6 @@
     }
   ],
   "sendenGerekenler": [
-    {
-      "ne": "Backend ve web için yayın hedefi ve sunucu erişimi",
-      "maliyet": "Seçilen hedefe bağlı"
-    },
     {
       "ne": "Alan adı ve DNS kaydı",
       "maliyet": "Alan adına bağlı"
@@ -410,6 +430,6 @@
       "maliyet": "Hukuki destek alınırsa ona bağlı"
     }
   ],
-  "yayinPlani": "Yayın hedefi seçildikten sonra: veritabanı yedeği, bekleyen migration'lar, backend, web derlemesi, duman testi. Ayrıntıyı \"canlıya al\" cevabından sonra açılan yayın kartları yazar.",
+  "yayinPlani": "Hedef Turan'ın kendi sunucusu, Docker ile. Önce repo hazırlığı (üretim imajı, sunucu compose dosyası, yayın betiği), sonra veritabanı yedeği, bekleyen migration'lar, backend, web derlemesi ve duman testi. Kartlar \"canlıya al\" cevabından sonra açılır.",
   "geriAlma": "Backend önceki imaja, web önceki derlemeye döner; migration geri alınamıyorsa yayından önceki veritabanı yedeği yüklenir."
 }

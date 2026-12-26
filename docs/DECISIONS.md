@@ -17,7 +17,14 @@ Yalnız repoda yazılı ya da kodda/git geçmişinde görünen kararlar. Yeni te
 | 17.12.2026 | Görsel yükleme multipart değil ham istek gövdesi | `python-multipart` bağımlılığı eklenmez; gövde yetki kontrolünden sonra ve sınırlı okunur | `python-multipart` + `UploadFile` | `docs/group-gallery.md`, issue #5 |
 | 17.12.2026 | Yüklemeyi etkin üyeler yapar; silmeyi yükleyen, grup sahibi/yöneticisi, gruba atanmış moderatör ve global `admin` yapar | Mevcut grup rolleriyle en dar yetki | Platform `moderator` rolüne silme hakkı (ürün kararı, açık) | `docs/group-gallery.md`, issue #5 |
 
-TODO (Turan): "–" tarihli kararların tarihi repoda yazılı değil. Backend hosting seçimi (Render / Fly.io / Railway) karar bekliyor.
+TODO (Turan): "–" tarihli kararların tarihi repoda yazılı değil.
+
+## Yayın hedefi (Turan'ın kararı, 15 Aralık 2026)
+
+- **Karar:** Canlıya çıkan uygulama Turan'ın kendi sunucusunda Docker ile çalışır; veritabanı oradaki paylaşılan PostgreSQL 16'dır. Sunucu Aralık 2026'da kuruldu. Orbit henüz orada değil.
+  - Neden: Bütün projeler için ortak kural. Yukarıdaki 14.12.2026 satırının "barındırma canlıya alırken seçilir" bölümünün yerine geçer.
+  - Alternatif: Render, Fly.io ya da Railway; artık değerlendirilmiyor.
+  - Kaynak: otonom-merkez `claude/ortak-kurallar.md`, "Lokal geliştirme ortamı".
 
 ## MVP kapsamı kararları (27 Aralık 2026)
 

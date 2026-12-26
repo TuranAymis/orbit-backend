@@ -7,7 +7,7 @@
 
 ## MVP kapsamı (27 Aralık 2026)
 
-Hedef pazar global, ana dil İngilizce (ortak kural, 22 Aralık 2026). Platform web. Kaynak, aşağıdaki "Kapsam ve Test Planı" içindeki Web MVP listesidir; kapsam genişletilmedi. Bu bölüm ile aşağıdaki tarihsel bölümler çelişirse bu bölüm geçerlidir.
+Hedef pazar global, ana dil İngilizce (ortak kural, 22 Aralık 2026). Platform web. Kaynak, aşağıdaki "Kapsam ve Test Planı" içindeki Web MVP, grup galerisi ve yayın hazırlığı maddeleridir. Yeni kullanıcı özelliği eklenmedi; var olan özellikler için üç düzeltme alındı: üyelik seviyesini ve ödeme durumunu sunucunun belirlemesi, satın alma ekranının gizlenmesi ve galeri görselinden konum bilgisinin temizlenmesi. Bu bölüm ile aşağıdaki tarihsel bölümler çelişirse bu bölüm geçerlidir.
 
 **MVP'de var:**
 1. Kayıt, e-posta doğrulama, giriş ve çıkış.
@@ -18,6 +18,8 @@ Hedef pazar global, ana dil İngilizce (ortak kural, 22 Aralık 2026). Platform 
 6. Bildirimler: uygulama içi liste, tercihler, web push.
 7. Profil, rozetler ve ayarlar.
 8. PWA: kurulabilir uygulama, kayıtlı grup ve etkinlik verisi, katılma ve ayrılma kuyruğu.
+
+**Kullanıcıya görünmeyen MVP işi:** CI kontrolleri ile elle başlatılan yayın kapısı ve kimlik taşımayan ürün analitiği.
 
 **MVP'de yok:** Mobil uygulama ve mobil push; ödeme, ücretli üyelik ve satın alma ekranı; kullanıcı galerisi; kullanıcıların kendi grubunu açması; arkadaşlık, kişisel takvim ve ilgi durumu; harita; şikâyet ve engelleme.
 
