@@ -236,9 +236,9 @@
     },
     {
       "kod": "K20",
-      "verilen": "Yerelde üretilmiş VAPID anahtarı; free@orbit.local bildirim izni vermiş ve yerel sahte push ucuna abone",
-      "yapilinca": "moderator@orbit.local, Orbit Builders grubunda etkinlik oluşturur",
-      "beklenen": "Sahte push ucuna şifreli istek ulaşır; service worker'a verilen push olayı \"Etkinlik oluşturuldu\" bildirimini gösterir",
+      "verilen": "Yerelde üretilmiş VAPID anahtarı; tarayıcı bildirim izni henüz sorulmamış (default); abonelik adresi testte yerel HTTPS sahte push ucuna çevrilmiş (sunucu HTTPS olmayan adresi 422 ile reddeder)",
+      "yapilinca": "free@orbit.local Ayarlar'da bildirimleri açma düğmesine basıp izin verir, sonra moderator@orbit.local Orbit Builders grubunda etkinlik oluşturur",
+      "beklenen": "Abonelik sunucuya kaydedilir ve izin verildikten sonra düğme kaybolur; sahte push ucuna şifreli istek ulaşır, service worker'a verilen push olayı \"Etkinlik oluşturuldu\" bildirimini gösterir",
       "zorunlu": true,
       "yontem": "otomatik",
       "sonuc": {
@@ -322,7 +322,7 @@
       "kod": "K27",
       "verilen": "Giriş yapmış kullanıcı",
       "yapilinca": "Menü, Keşfet ve /membership adresi gezilir",
-      "beklenen": "Fiyat, satın alma düğmesi ve uydurma sohbet mesajı görünmez",
+      "beklenen": "Fiyat, satın alma düğmesi, premium kartı ve üyelik seviyesi görünmez; /membership Keşfet'e yönlendirir",
       "zorunlu": true,
       "yontem": "otomatik",
       "sonuc": {
@@ -333,7 +333,7 @@
     {
       "kod": "K28",
       "verilen": "Telefon (390 px) ve masaüstü (1280 px) genişliği",
-      "yapilinca": "Giriş, Keşfet, grup, etkinlik, sohbet ve ayarlar gezilir",
+      "yapilinca": "Giriş, Keşfet, grup, etkinlik, sohbet, profil ve ayarlar gezilir",
       "beklenen": "Yatay kaydırma, üst üste binme ve konsol hatası yoktur",
       "zorunlu": true,
       "yontem": "otomatik",
@@ -344,7 +344,7 @@
     },
     {
       "kod": "K29",
-      "verilen": "K28'deki altı ekran",
+      "verilen": "K28'deki yedi ekran",
       "yapilinca": "Otomatik erişilebilirlik taraması ve yalnız klavyeyle gezinme yapılır",
       "beklenen": "Kritik ya da ciddi bulgu yoktur, ana işlemler klavyeyle yapılır",
       "zorunlu": true,
@@ -381,8 +381,56 @@
     {
       "kod": "K32",
       "verilen": "ANALYTICS_MODE=log ile çalışan backend",
-      "yapilinca": "Yeni hesap kayıt olur, giriş yapar ve bir gruba katılır",
-      "beklenen": "Her işlem için logda analitik olayı bulunur; olaylarda kullanıcı ya da grup kimliği, ad ve e-posta yoktur",
+      "yapilinca": "Yeni hesap kayıt olur, e-posta kodunu doğrular, giriş yapar ve bir gruba katılır",
+      "beklenen": "Logda signup_completed, signup_verified, login_succeeded ve group_joined olayları bulunur; olaylarda kullanıcı ya da grup kimliği, ad ve e-posta yoktur",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K33",
+      "verilen": "Yeni hesap ve örnek veriler",
+      "yapilinca": "Giriş, Keşfet, gruplar, grup detayı, etkinlikler, etkinlik detayı, sohbet, profil ve ayarlar gezilir; görünen her isim, sayı ve zaman API yanıtıyla karşılaştırılır",
+      "beklenen": "Koda yazılmış kişi, grup, mesaj, istatistik, takvim, etkinlik zamanı ya da güvenlik iddiası görünmez; işlevi olmayan arama kutusu ve sekme yoktur",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K34",
+      "verilen": "free@orbit.local ile giriş yapılmış",
+      "yapilinca": "Ayarlar sayfası açılır",
+      "beklenen": "Bildirim tercihleri görünür; kaydedilemeyen profil, gizlilik, e-posta, tema ve dil alanları görünmez",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K35",
+      "verilen": "Giriş yapmış kullanıcı, üyesi olmadığı örnek grup",
+      "yapilinca": "Keşfet'teki grup listesinden gruba katılınır ve sayfa yenilenir",
+      "beklenen": "Kart grubun gerçek adını ve Joined durumunu gösterir; üyelik yenilemede korunur, grup sohbet listesinde çıkar",
+      "zorunlu": true,
+      "yontem": "otomatik",
+      "sonuc": {
+        "web": "denenmedi"
+      },
+      "kanit": ""
+    },
+    {
+      "kod": "K36",
+      "verilen": "Üretim derlemesi Chromium'da açılmış, uygulama kurulu değil",
+      "yapilinca": "Uygulama manifesti ve kurulabilirlik denetlenir, kurulum istemi olayı verilince Ayarlar açılır",
+      "beklenen": "Manifest ve simgeler hatasız yüklenir, service worker etkindir; Install app düğmesi görünür ve basılınca kurulum istemini açar",
       "zorunlu": true,
       "yontem": "otomatik",
       "sonuc": {
@@ -430,6 +478,6 @@
       "maliyet": "Hukuki destek alınırsa ona bağlı"
     }
   ],
-  "yayinPlani": "Hedef Turan'ın kendi sunucusu, Docker ile. Önce repo hazırlığı (üretim imajı, sunucu compose dosyası, yayın betiği), sonra veritabanı yedeği, bekleyen migration'lar, backend, web derlemesi ve duman testi. Kartlar \"canlıya al\" cevabından sonra açılır.",
-  "geriAlma": "Backend önceki imaja, web önceki derlemeye döner; migration geri alınamıyorsa yayından önceki veritabanı yedeği yüklenir."
+  "yayinPlani": "Hedef Turan'ın kendi sunucusu, Docker ile. Önce repo hazırlığı (üretim imajı, sunucu compose dosyası, yayın betiği; galeri dosyaları için kalıcı disk ve düzenli yedek), sonra veritabanı ve galeri dizini yedeği, bekleyen migration'lar, backend, web derlemesi ve duman testi. Kartlar \"canlıya al\" cevabından sonra açılır.",
+  "geriAlma": "Backend önceki imaja, web önceki derlemeye döner; migration geri alınamıyorsa yayından önceki veritabanı ve galeri yedeği birlikte yüklenir."
 }

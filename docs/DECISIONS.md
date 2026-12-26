@@ -47,3 +47,11 @@ TODO (Turan): "–" tarihli kararların tarihi repoda yazılı değil.
 - **Senin yerine karar:** Galeri görselinden konum bilgisini temizleme MVP'ye girer.
   - Neden: Fotoğraftaki kesin konum grup üyelerine gidebilir.
   - Alternatif: Sınırı yalnız belgede bırakmak.
+
+- **Senin yerine karar:** Genel ayar formu MVP'de gizlenir; ayarlar bildirim tercihleri ve uygulamayı kurmaktan oluşur.
+  - Neden: Form kaydedemiyor ve değerlerini ürünün hiçbir yeri kullanmıyor; "Ghost Mode" gibi alanlar olmayan bir korumayı vaat ediyor. Kaydı düzeltmek bu vaadi gerçek yapmaz.
+  - Alternatif: Alan adlarını düzeltip formu açık bırakmak; gizlilik, tema, dil ve e-posta davranışlarını da yazmayı gerektirir.
+
+- **Senin yerine karar:** Koda yazılmış uydurma kişi, sayı, zaman ve çalışmayan denetimler kaldırılır; yerine yeni özellik yapılmaz.
+  - Neden: Kullanıcı gerçek veriyle uydurmayı ayıramaz; kaldırmak en az iş isteyen ve geri alınabilen yoldur.
+  - Alternatif: Takvim, beğeni, takipçi ve arama özelliklerini gerçekten yapmak.

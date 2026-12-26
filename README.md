@@ -12,7 +12,7 @@
 **MVP:** Kapsam `docs/PRODUCT_ANALYSIS.md` içinde, kabul maddeleri `docs/mvp/kabul.json` dosyasında; canlı sorusu `#34` ile gelir.
 
 **Senden Beklenenler:**
-- `#12` `[ORBIT] [07]` Ürün analitiği olaylarını tanımla.
+- `#12` `[ORBIT] [07]` Ürün analitiği: iş PR #25'te hazır, birleştirme onayı bekliyor.
 - Alan adı ve SMTP hesabı (canlıya alırken). Yayın hedefi belli: Turan'ın kendi sunucusu, Docker (`docs/DECISIONS.md`).
 - `#4` `[ORBIT] [09]` Premium ödeme sınırı (ürün/fiyat kararı).
 

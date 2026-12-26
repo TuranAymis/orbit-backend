@@ -7,7 +7,7 @@
 
 ## MVP kapsamı (27 Aralık 2026)
 
-Hedef pazar global, ana dil İngilizce (ortak kural, 22 Aralık 2026). Platform web. Kaynak, aşağıdaki "Kapsam ve Test Planı" içindeki Web MVP, grup galerisi ve yayın hazırlığı maddeleridir. Yeni kullanıcı özelliği eklenmedi; var olan özellikler için üç düzeltme alındı: üyelik seviyesini ve ödeme durumunu sunucunun belirlemesi, satın alma ekranının gizlenmesi ve galeri görselinden konum bilgisinin temizlenmesi. Bu bölüm ile aşağıdaki tarihsel bölümler çelişirse bu bölüm geçerlidir.
+Hedef pazar global, ana dil İngilizce (ortak kural, 22 Aralık 2026). Platform web. Kaynak, aşağıdaki "Kapsam ve Test Planı" içindeki Web MVP, grup galerisi ve yayın hazırlığı maddeleridir. Yeni kullanıcı özelliği eklenmedi; var olan özellikler için düzeltmeler alındı: üyelik seviyesini ve ödeme durumunu sunucunun belirlemesi, satın alma ekranının ve kaydetmeyen ayar formunun gizlenmesi, koda yazılmış uydurma içeriğin kaldırılması ve galeri görselinden konum bilgisinin temizlenmesi. Bu bölüm ile aşağıdaki tarihsel bölümler çelişirse bu bölüm geçerlidir.
 
 **MVP'de var:**
 1. Kayıt, e-posta doğrulama, giriş ve çıkış.
@@ -16,12 +16,12 @@ Hedef pazar global, ana dil İngilizce (ortak kural, 22 Aralık 2026). Platform 
 4. Keşfet: grup ve etkinlik akışı, konumla ya da şehirle yakındaki etkinlikler.
 5. Grup sohbeti: gerçek zamanlı mesaj, yeniden bağlanma.
 6. Bildirimler: uygulama içi liste, tercihler, web push.
-7. Profil, rozetler ve ayarlar.
+7. Profil, rozetler ve bildirim ayarları.
 8. PWA: kurulabilir uygulama, kayıtlı grup ve etkinlik verisi, katılma ve ayrılma kuyruğu.
 
 **Kullanıcıya görünmeyen MVP işi:** CI kontrolleri ile elle başlatılan yayın kapısı ve kimlik taşımayan ürün analitiği.
 
-**MVP'de yok:** Mobil uygulama ve mobil push; ödeme, ücretli üyelik ve satın alma ekranı; kullanıcı galerisi; kullanıcıların kendi grubunu açması; arkadaşlık, kişisel takvim ve ilgi durumu; harita; şikâyet ve engelleme.
+**MVP'de yok:** Genel ayar formu (gizlilik, e-posta, tema, dil); mobil uygulama ve mobil push; ödeme, ücretli üyelik ve satın alma ekranı; kullanıcı galerisi; kullanıcıların kendi grubunu açması; arkadaşlık, kişisel takvim ve ilgi durumu; harita; şikâyet ve engelleme.
 
 Kabul maddeleri: `docs/mvp/kabul.json`. Test paketi: `docs/mvp/TEST_PAKETI.md`. Görev durumu yalnız GitHub Projects'tedir.
 
